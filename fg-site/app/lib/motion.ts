@@ -14,8 +14,8 @@ import type { CSSProperties } from 'react'
  * Lo que si rompe el efecto es el TACTIL, donde un rail horizontal fijado pelea
  * con el desplazamiento con inercia. Por eso se mantiene pointer: fine.
  *
- * prefers-reduced-motion ya no se consulta: por decision del proyecto las
- * animaciones no dependen de la preferencia del sistema operativo. Lo blinda
+ * La preferencia de movimiento del sistema operativo ya no se consulta: por
+ * decision del proyecto las animaciones no dependen de ella. Lo blinda
  * scripts/check-motion-policy.mjs, que falla el build si vuelve a aparecer.
  */
 export const motionAllowed = '(pointer: fine)'
@@ -27,6 +27,22 @@ export const motionAllowed = '(pointer: fine)'
  */
 export const heroVideoAllowed = '(min-width: 768px) and (pointer: fine)'
 
+/**
+ * Phones, tablets and touch laptops: the same ideas without pinning (address-bar
+ * resizes make a pinned scrub jump).
+ *
+ * El ancho ya no decide nada: es el complemento exacto de motionAllowed, o sea
+ * puntero grueso. Si aca entrara tambien max-width, una ventana de escritorio
+ * chica con mouse registraria el bloque anclado y este a la vez sobre los mismos
+ * nodos, y los tweens se pisarian.
+ */
+export const lightMotion = '(pointer: coarse)'
+
+/**
+ * Unpinned scrub (parallax, counters) is cheap enough for every device. Always
+ * true, the same resource HeroGrupo already uses through `siempre`.
+ */
+export const anyMotion = '(min-width: 0px)'
 export const EASE_IN = 'fgOut'
 export const EASE_MOVE = 'fg'
 

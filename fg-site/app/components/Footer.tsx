@@ -38,8 +38,8 @@ export default function Footer() {
             <li>Foresvia SA · Flota de camiones</li>
           </ul>
           <h2 className="eyebrow mt-10 font-sans tracking-[0.14em] text-caption">Oportunidades</h2>
-          <p className="mt-4 text-sm text-ink-soft">Las postulaciones y los CV se reciben a través de Vogel Consultoría.</p>
-          <a className="ink-link mt-3 text-sm" href="https://vogelconsultoria.com.ar" {...external}>
+          <p className="mt-4 text-sm text-ink-soft">Las postulaciones y los CV se reciben en línea.</p>
+          <a className="ink-link mt-3 text-sm" href="https://servinlgsm.com.ar/cvapp/" {...external}>
             Enviar CV <span aria-hidden="true">↗</span>
             <span className="sr-only"> (abre en otra pestaña)</span>
           </a>
@@ -54,8 +54,9 @@ export default function Footer() {
           </button>
         )}
         <a href={site.url}>forestalgaruhape.com.ar</a>
-        <a className="hover:text-ink" href="https://github.com/romanvsc" {...external}>
-          Diseño y desarrollo: Román Vogel Corach
+        <a className="inline-flex items-center gap-2 hover:text-ink" href="https://github.com/romanvsc" {...external}>
+          <img src="/images/roman-guino.webp" alt="" width={28} height={28} loading="lazy" className="size-7" />
+          Hecho por Román Vogel Corach
           <span className="sr-only"> (abre en otra pestaña)</span>
         </a>
       </div>

@@ -7,7 +7,7 @@ import type { Service } from '../content/servicios'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/** Full-bleed opening for a service: the photo settles back as the page scrolls (desktop only). */
+/** Full-bleed opening for a service: the photo settles back as the page scrolls. */
 export default function ServiceOpening({ service }: { service: Service }) {
   const root = useRef<HTMLElement>(null)
 
