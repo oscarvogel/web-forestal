@@ -16,14 +16,17 @@ const envPath = path.join(projectRoot, '.env')
 function parseEnv(contenido) {
   const valores = {}
   for (const linea of contenido.split(/\r?\n/)) {
-    const sinComentario = linea.replace(/#.*$/, '')
-    const match = sinComentario.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/)
+    const match = linea.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/)
     if (!match) continue
     const clave = match[1]
-    let valor = match[2]
-    if ((valor.startsWith("'") && valor.endsWith("'") && valor.length > 1)
-      || (valor.startsWith('"') && valor.endsWith('"') && valor.length > 1)) {
-      valor = valor.slice(1, -1)
+    const resto = match[2]
+    const comilla = resto[0]
+    let valor
+    if ((comilla === "'" || comilla === '"') && resto.indexOf(comilla, 1) !== -1) {
+      // Valor entre comillas: el '#' de adentro es parte del valor, no un comentario.
+      valor = resto.slice(1, resto.indexOf(comilla, 1))
+    } else {
+      valor = resto.replace(/#.*$/, '').trim()
     }
     valores[clave] = valor
   }
