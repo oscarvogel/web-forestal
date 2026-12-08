@@ -22,7 +22,7 @@ const pages = {
   ),
   '/consultoria/': ['Áreas de consultoría.', ...json('consultoria.json').map((a) => a.titulo)],
   '/nosotros/': ['Forestal Garuhapé SA.', 'Tres empresas. Dos países.', ...json('sgi.json').items.map((i) => i.titulo)],
-  '/trabaja/': ['Vogel Consultoría'],
+  '/trabaja/': ['Presentá tu CV.', 'https://servinlgsm.com.ar/cvapp/'],
   '/privacidad/': ['Política de Privacidad', 'Google Analytics 4'],
   '/terminos/': ['Términos y Condiciones'],
 }
