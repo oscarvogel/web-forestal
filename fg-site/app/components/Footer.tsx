@@ -1,9 +1,11 @@
 import { site } from '../content/home'
 import { analyticsEnabled, OPEN_PREFERENCES } from '../lib/analytics'
+import { useYear } from '../lib/year'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function Footer() {
+  const year = useYear()
   return (
     <footer className="border-t border-line bg-night px-5 pt-16 pb-8 sm:px-8 lg:px-12">
       <div className="grid gap-12 lg:grid-cols-12">
@@ -47,7 +49,7 @@ export default function Footer() {
       </div>
 
       <div className="mt-16 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-xs text-caption">
-        <span>© {new Date().getFullYear()} {site.name}</span>
+        <span>© {year} {site.name}</span>
         {analyticsEnabled && (
           <button type="button" className="hover:text-ink" onClick={() => window.dispatchEvent(new Event(OPEN_PREFERENCES))}>
             Preferencias de cookies
