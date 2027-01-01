@@ -39,8 +39,8 @@ export const group = [
   { name: 'Foresvia SA', role: 'Flota de camiones de la casa matriz', place: 'Misiones, Argentina', pin: 'ar' as const },
 ]
 
-export const facts = [
-  { value: new Date().getFullYear() - foundingYear, suffix: '', label: 'años de trayectoria' },
+export const facts = (year: number) => [
+  { value: year - foundingYear, suffix: '', label: 'años de trayectoria' },
   // servicios.json, biomasa: "más de 500.000 toneladas de materia prima para la generación de electricidad".
   { value: 500000, suffix: '+', label: 'toneladas de biomasa para energía' },
   { value: 3, suffix: '', label: 'empresas en el grupo' },

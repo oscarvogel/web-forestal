@@ -7,6 +7,7 @@ const phpPort = process.env.FORESTAL_PHP_PORT
 
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter()],
+  define: { __BUILD_YEAR__: new Date().getFullYear() },
   server: phpPort ? { proxy: { '/enviar_mensaje.php': `http://127.0.0.1:${phpPort}` } } : undefined,
   // El prerender levanta un preview server en un puerto aleatorio y le pega con fetch.
   // Con el host por defecto escucha en IPv6 (::1) y el fetch de Node sale por
